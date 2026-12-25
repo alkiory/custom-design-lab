@@ -2,6 +2,10 @@
 
 Custom Design Lab is a portable Agent Skill for designing, inspecting, evaluating, implementing, refining, and maintaining user interfaces and design systems in the context of each project. It is not an application or a design-management service.
 
+## What's New
+
+**Version 0.1.0 — initial development release.** The skill now provides a portable design workflow, explicit authorization boundaries, and modular guidance for accessibility, responsive design, components, design systems, and controlled learning. See the [changelog](CHANGELOG.md).
+
 ## Install
 
 Install from the public GitHub repository with the skills CLI:
@@ -10,7 +14,11 @@ Install from the public GitHub repository with the skills CLI:
 npx skills add alkiory/custom-design-lab
 ```
 
-The repository must be available publicly for the normal unauthenticated distribution path. This local workspace has not been published or tested through a remote install.
+The repository is publicly available for the normal unauthenticated distribution path. Remote installation has not been tested end to end.
+
+## Versioning and releases
+
+Every change or improvement is recorded in `CHANGELOG.md` and receives a new version following [Semantic Versioning](https://semver.org/): PATCH for compatible fixes or refinements, MINOR for compatible additions, and MAJOR for breaking changes. While the major version is `0`, breaking changes increment MINOR because the public contract is still in initial development. Each formal release is an immutable Git tag in the form `vMAJOR.MINOR.PATCH` with matching GitHub release notes.
 
 ## Capabilities
 
