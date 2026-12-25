@@ -4,7 +4,7 @@ Custom Design Lab is a portable Agent Skill for designing, inspecting, evaluatin
 
 ## What's New
 
-**Version 0.1.0 — initial development release.** The skill now provides a portable design workflow, explicit authorization boundaries, and modular guidance for accessibility, responsive design, components, design systems, and controlled learning. See the [changelog](CHANGELOG.md).
+**Version 0.2.0.** GitHub Actions now creates a GitHub Release for each valid stable version tag, using a shared notes template and the matching dated changelog entry. See the [changelog](CHANGELOG.md).
 
 ## Install
 
@@ -20,6 +20,14 @@ The repository is publicly available for the normal unauthenticated distribution
 
 Every change or improvement is recorded in `CHANGELOG.md` and receives a new version following [Semantic Versioning](https://semver.org/): PATCH for compatible fixes or refinements, MINOR for compatible additions, and MAJOR for breaking changes. While the major version is `0`, breaking changes increment MINOR because the public contract is still in initial development. Each formal release is an immutable Git tag in the form `vMAJOR.MINOR.PATCH` with matching GitHub release notes.
 
+### Create a release
+
+1. Update the version in the root skill metadata and add a dated entry for that exact version in `CHANGELOG.md`.
+2. Run the release-note renderer tests with `python3 -m unittest discover -s tests -v`.
+3. Push a stable tag such as `v0.2.0`. The release workflow validates the tag and matching changelog entry, renders `.github/release-notes-template.md`, then creates a release titled `Custom Design Lab v0.2.0` with the rendered description.
+
+The workflow grants only `contents: write` to the release job and supplies GitHub's workflow token only to the publishing step. Repository settings must allow Actions to use a write-enabled `GITHUB_TOKEN`.
+
 ## Capabilities
 
 - Contextual, evidence-based interface and design-system inspection.
@@ -34,12 +42,16 @@ Inspection and proposals never grant permission to modify a project. The skill c
 
 ## Compatibility and structure
 
-The root `SKILL.md` follows the portable Agent Skills format. Its safety and operating rules stand alone; focused Markdown references are optional supporting detail. No agent-specific runtime, script, or `skills.sh.json` manifest is required.
+The root `SKILL.md` follows the portable Agent Skills format. Its safety and operating rules stand alone; focused Markdown references are optional supporting detail. No agent-specific runtime or `skills.sh.json` manifest is required to use the skill. The release script is only for maintainers.
 
 ```text
 SKILL.md
 README.md
 CHANGELOG.md
+.github/workflows/release.yml
+.github/release-notes-template.md
+scripts/render_release_notes.py
+tests/test_render_release_notes.py
 references/
 knowledge/user-preferences.example.md
 ```

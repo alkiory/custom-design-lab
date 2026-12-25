@@ -4,6 +4,13 @@ Notable changes to Custom Design Lab are recorded here. Versions follow [Semanti
 
 ## Unreleased
 
+## [0.2.0] - 2026-12-25
+
+### Added
+
+- Added a GitHub Actions workflow that creates a GitHub Release for each valid stable SemVer tag.
+- Added a shared release-notes template rendered from the matching dated changelog entry.
+
 ## [0.1.0] - 2026-12-25
 
 ### Added

@@ -4,7 +4,7 @@ description: "Trigger: UI design, critique, audit, design systems, components, r
 license: MIT
 metadata:
   author: alkiory
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Custom Design Lab
